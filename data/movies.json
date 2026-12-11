@@ -2,61 +2,136 @@
   {
     "name": "Spider-Man",
     "description": "After being bitten by a genetically altered spider, high school student Peter Parker gains spider-like superpowers to fight crime.",
+    "year": 2002,
     "rating": 7.4,
-    "year": 2002
+    "createdAt": "2026-12-09T12:00:00.000Z",
+    "slug": "spider-man",
+    "isDeleted": false
   },
   {
     "name": "The Dark Knight",
     "description": "Batman faces his greatest psychological and physical test when the chaotic criminal known as the Joker emerges in Gotham City.",
+    "year": 2008,
     "rating": 9.0,
-    "year": 2008
+    "createdAt": "2026-12-09T12:00:00.000Z",
+    "slug": "the-dark-knight",
+    "isDeleted": false
   },
   {
     "name": "Inception",
     "description": "A skilled thief who steals corporate secrets through dream-sharing technology is given the inverse task of planting an idea into a CEO's mind.",
+    "year": 2010,
     "rating": 8.8,
-    "year": 2010
+    "createdAt": "2026-12-09T12:00:00.000Z",
+    "slug": "inception",
+    "isDeleted": false
   },
   {
     "name": "Interstellar",
     "description": "When Earth becomes uninhabitable, a team of astronauts travels through a wormhole in space to find a new home for humanity.",
+    "year": 2014,
     "rating": 8.7,
-    "year": 2014
+    "createdAt": "2026-12-09T12:00:00.000Z",
+    "slug": "interstellar",
+    "isDeleted": false
   },
   {
     "name": "The Matrix",
     "description": "A computer hacker learns from mysterious rebels about the true nature of his reality and his role in the war against its controllers.",
+    "year": 1999,
     "rating": 8.7,
-    "year": 1999
+    "createdAt": "2026-12-09T12:00:00.000Z",
+    "slug": "the-matrix",
+    "isDeleted": false
   },
   {
     "name": "Gladiator",
     "description": "A former Roman general sets out to exact vengeance against the corrupt emperor who murdered his family and sent him into slavery.",
+    "year": 2000,
     "rating": 8.5,
-    "year": 2000
+    "createdAt": "2026-12-09T12:00:00.000Z",
+    "slug": "gladiator",
+    "isDeleted": false
   },
   {
     "name": "Avatar",
     "description": "A paraplegic Marine dispatched to the moon Pandora on a unique mission becomes torn between following his orders and protecting the world he feels is his home.",
+    "year": 2009,
     "rating": 7.9,
-    "year": 2009
+    "createdAt": "2026-12-09T12:00:00.000Z",
+    "slug": "avatar",
+    "isDeleted": false
   },
   {
     "name": "Titanic",
     "description": "A seventeen-year-old aristocrat falls in love with a kind but poor artist aboard the luxurious, ill-fated R.M.S. Titanic.",
+    "year": 1997,
     "rating": 7.9,
-    "year": 1997
+    "createdAt": "2026-12-09T12:00:00.000Z",
+    "slug": "titanic",
+    "isDeleted": false
   },
   {
     "name": "Joker",
     "description": "A mentally troubled comedian is disregarded and mistreated by society, embarking on a downward spiral that leads to the birth of an iconic villain.",
+    "year": 2019,
     "rating": 8.4,
-    "year": 2019
+    "createdAt": "2026-12-09T12:00:00.000Z",
+    "slug": "joker",
+    "isDeleted": false
   },
   {
     "name": "Avengers: Endgame",
     "description": "After the devastating events of Infinity War, the surviving Avengers assemble once more to reverse Thanos's actions and restore balance to the universe.",
+    "year": 2019,
     "rating": 8.4,
-    "year": 2019
+    "createdAt": "2026-12-09T12:00:00.000Z",
+    "slug": "avengers-endgame",
+    "isDeleted": true
+  },
+  {
+    "name": "Parasite",
+    "description": "A struggling family gradually becomes entangled with a wealthy household, setting off a chain of unexpected events.",
+    "year": 2019,
+    "rating": 8.5,
+    "createdAt": "2026-12-09T12:00:00.000Z",
+    "slug": "parasite",
+    "isDeleted": false
+  },
+  {
+    "name": "Arrival",
+    "description": "A linguist works to communicate with mysterious visitors whose arrival challenges humanity's understanding of time.",
+    "year": 2016,
+    "rating": 7.9,
+    "createdAt": "2026-12-09T12:00:00.000Z",
+    "slug": "arrival",
+    "isDeleted": false
+  },
+  {
+    "name": "Whiplash",
+    "description": "An ambitious young drummer pushes himself to the limit under the demanding guidance of a renowned music instructor.",
+    "year": 2014,
+    "rating": 8.5,
+    "createdAt": "2026-12-09T12:00:00.000Z",
+    "slug": "whiplash",
+    "isDeleted": false
+  },
+  {
+    "name": "The Grand Budapest Hotel",
+    "description": "A legendary hotel concierge and his young protégé become caught up in a disputed inheritance and a stolen painting.",
+    "year": 2014,
+    "rating": 8.1,
+    "createdAt": "2026-12-09T12:00:00.000Z",
+    "slug": "the-grand-budapest-hotel",
+    "isDeleted": false
+  },
+  {
+    "name": "Mad Max: Fury Road",
+    "description": "In a harsh desert wasteland, a drifter joins a rebel leader's daring escape from a tyrannical warlord.",
+    "year": 2015,
+    "rating": 8.1,
+    "createdAt": "2026-12-09T12:00:00.000Z",
+    "slug": "mad-max-fury-road",
+    "isDeleted": false
   }
 ]

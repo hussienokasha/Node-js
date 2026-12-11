@@ -1,6 +1,8 @@
 import Movie from "../models/movieModel.js";
-
+import CustomError from "../utils/CustomError.js";
 import APIFeatures from "../utils/ApiFeatures.js";
+import AsyncErrorHandler from "../utils/AsyncErrorHandler.js";
+
 export const checkId = async (req, res, next, id) => {
   try {
     await Movie.findById({ _id: req.params.id });
@@ -25,134 +27,96 @@ export const getMostRated = (req, res, next) => {
   next();
 };
 
-export const getMovies = async (req, res) => {
-  try {
-    const features = new APIFeatures(Movie.find(), req.query)
-      .filter()
-      .sort()
-      .limitFields()
-      .paginate();
+export const getMovies = AsyncErrorHandler(async (req, res) => {
+  const features = new APIFeatures(Movie.find(), req.query)
+    .filter()
+    .sort()
+    .limitFields();
+  // .paginate();
 
-    const movies = await features.query;
+  const movies = await features.query;
 
-    res.status(200).json({
-      status: "success",
-      length: movies.length,
-      data: {
-        movies,
-      },
-    });
-  } catch (err) {
-    res.status(404).json({
-      status: "fail",
-      message: err.message,
-    });
-  }
-};
+  res.status(200).json({
+    status: "success",
+    length: movies.length,
+    data: {
+      movies,
+    },
+  });
+});
 
-export const createMovie = async (req, res) => {
-  try {
-    const movie = await Movie.create(req.body);
+export const createMovie = AsyncErrorHandler(async (req, res) => {
+  const movie = await Movie.create(req.body);
 
-    res.status(201).json({
-      status: "success",
-      data: {
-        movie,
-      },
-    });
-  } catch (err) {
-    res.status(400).json({
-      status: "fail",
-      message: err.message,
-    });
-  }
-};
-
-export const getMovie = async (req, res) => {
-  let reqParamId = req.params.id;
-  try {
-    let movie = await Movie.findById({ _id: reqParamId });
-
-    if (!movie) {
-      return res.status(404).json({
-        status: "fail",
-        message: "Movie not found",
-      });
-    }
-
-    res.status(200).json({
-      status: "success",
+  res.status(201).json({
+    status: "success",
+    data: {
       movie,
-    });
-  } catch (err) {
-    res.status(404).json({
-      status: "fail",
-      message: err.message,
-    });
-  }
-};
+    },
+  });
+});
 
-export const editMovie = async (req, res) => {
+export const getMovie = AsyncErrorHandler(async (req, res) => {
   let reqParamId = req.params.id;
-  try {
-    let movie = await Movie.findByIdAndUpdate(reqParamId, req.body, {
-      returnDocument: true,
-    });
-    res.status(200).json({
-      status: "success",
-      data: {
-        movie,
-      },
-    });
-  } catch (err) {
-    res.status(404).json({
+
+  let movie = await Movie.findById({ _id: reqParamId });
+
+  if (!movie) {
+    return res.status(404).json({
       status: "fail",
-      message: err.message,
+      message: "Movie not found",
     });
   }
-};
 
-export const deleteMovie = async (req, res) => {
+  res.status(200).json({
+    status: "success",
+    movie,
+  });
+});
+
+export const editMovie = AsyncErrorHandler(async (req, res) => {
   let reqParamId = req.params.id;
-  try {
-    await Movie.findByIdAndDelete(reqParamId);
-    res.status(204).json({
-      status: "success",
-      data: null,
-    });
-  } catch (err) {
-    res.status(404).json({
-      status: "fail",
-      message: err.message,
-    });
-  }
-};
 
-export const getMovieStats = async (req, res) => {
-  try {
-    const stats = await Movie.aggregate([
-      {$group:{
-        _id:"$year",
-        numMovies:{$sum:1},
-        avgRating:{$avg:"$rating"},
-        minRating:{$min:"$rating"},
-        maxRating:{$max:"$rating"},
-      }},{match:{'rating':{$gte:4}}},
-      {$sort:{'rating':-1}},{
-        $limit:3
-      }
-    ]);
-    res.status(200).json({
-      status: "success",
-      data: {
-        // count: stats.length,
-        stats,
+  let movie = await Movie.findByIdAndUpdate(reqParamId, req.body, {
+    returnDocument: true,
+  });
+  res.status(200).json({
+    status: "success",
+    data: {
+      movie,
+    },
+  });
+});
+
+export const deleteMovie = AsyncErrorHandler(async (req, res) => {
+  let reqParamId = req.params.id;
+
+  await Movie.findByIdAndDelete(reqParamId);
+  res.status(204).json({
+    status: "success",
+    data: null,
+  });
+});
+
+export const getMovieStats = AsyncErrorHandler(async (req, res) => {
+  const stats = await Movie.aggregate([
+    {
+      $group: {
+        _id: "$year",
+        numMovies: { $sum: 1 },
+        avgRating: { $avg: "$rating" },
+        minRating: { $min: "$rating" },
       },
-    });
-  } catch (err) {
-    res.status(404).json({
-      status: "fail",
-      message: err.message,
-    });
-  }
-};
+    },
+
+    {
+      $sort: { avgRating: -1 },
+    },
+  ]);
+  res.status(200).json({
+    status: "success",
+    data: {
+      stats,
+    },
+  });
+});
