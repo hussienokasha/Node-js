@@ -27,7 +27,7 @@ export const getMostRated = (req, res, next) => {
   next();
 };
 
-export const getMovies = AsyncErrorHandler(async (req, res) => {
+export const getMovies = async (req, res) => {
   const features = new APIFeatures(Movie.find(), req.query)
     .filter()
     .sort()
@@ -43,29 +43,28 @@ export const getMovies = AsyncErrorHandler(async (req, res) => {
       movies,
     },
   });
-});
+};
 
-export const createMovie = AsyncErrorHandler(async (req, res) => {
+export const createMovie = async (req, res) => {
   const movie = await Movie.create(req.body);
-
+  if (!movie) {
+    throw new CustomError("Movie not created", 400);
+  }
   res.status(201).json({
     status: "success",
     data: {
       movie,
     },
   });
-});
+};
 
-export const getMovie = AsyncErrorHandler(async (req, res) => {
+export const getMovie = AsyncErrorHandler(async (req, res, next) => {
   let reqParamId = req.params.id;
 
-  let movie = await Movie.findById({ _id: reqParamId });
+  let movie = await Movie.findById(reqParamId);
 
   if (!movie) {
-    return res.status(404).json({
-      status: "fail",
-      message: "Movie not found",
-    });
+    throw new CustomError("Movie not found", 404);
   }
 
   res.status(200).json({
@@ -79,6 +78,7 @@ export const editMovie = AsyncErrorHandler(async (req, res) => {
 
   let movie = await Movie.findByIdAndUpdate(reqParamId, req.body, {
     returnDocument: true,
+    
   });
   res.status(200).json({
     status: "success",

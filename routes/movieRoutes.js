@@ -13,7 +13,7 @@ import express from "express";
 
 const router = express.Router();
 
-router.param("id", checkId);
+// router.param("id", checkId);
 
 router.route("/most-rated").get(getMostRated, getMovies);
 router.route("/stats").get(getMovieStats);

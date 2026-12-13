@@ -1,20 +1,31 @@
 import dotenv from "dotenv";
 dotenv.config({ path: "./config.env" });
+
+process.on("uncaughtException", (err) => {
+  console.log("🔴 UNCAUGHT EXCEPTION! Shutting down...");
+  console.log(err.name, err.message);
+
+  process.exit(1);
+});
+
 import app from "./app.js";
 
 import mongoose from "mongoose";
 
-mongoose
-  .connect(process.env.CONN_STR)
-  .then(() => {
-    console.log("connection to remote DB established successfully");
-  })
-  .catch((error) => {
-    console.log(error);
-  });
+mongoose.connect(process.env.CONN_STR).then(() => {
+  console.log("✅ connection to remote DB established successfully");
+});
 
 const port = process.env.PORT || 3000;
 
-app.listen(port, () => {
+const server = app.listen(port, () => {
   console.log("server hosted on port " + port);
+});
+
+process.on("unhandledRejection", (err) => {
+  console.log("🔴 UNHANDLED REJECTION! Shutting down...");
+  console.log(err.name, err.message);
+  server.close(() => {
+    process.exit(1);
+  });
 });
